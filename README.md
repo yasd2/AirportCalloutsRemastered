@@ -3,4 +3,5 @@ The callout pack is a remastered version of Airport Callouts from: https://www.l
 
 I have the permission from the original author Jesyx to upload the remastered version.
 
-https://s3-screenshots.int-cdn.lcpdfrusercontent.com/monthly_2018_07/PHOTO.png.cf54b871f93a01f764c8bfd55479c65a.png
+<img width="590" height="590" alt="grafik" src="https://github.com/user-attachments/assets/ee6aaf7e-f539-4b35-89e8-06011bf34a7b" />
+
