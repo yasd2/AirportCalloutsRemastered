@@ -1,11 +1,4 @@
-﻿using AirportCalloutsRemastered.Callouts;
-using AirportCalloutsRemastered.Utils;
-using LSPD_First_Response.Mod.API;
-using LSPD_First_Response.Mod.Callouts;
-using Rage;
-using System.Collections.Generic;
-
-namespace AirportCallouts.Callouts;
+﻿namespace AirportCalloutsRemastered.Callouts;
 
 [CalloutInfo("AP.PersonWithFirearm", CalloutProbability.Medium)]
 public class PersonWithFirearm : BaseCallout
@@ -13,7 +6,7 @@ public class PersonWithFirearm : BaseCallout
     Ped Suspect;
     Blip BlipSuspect;
     Vector4 SpawnPoint;
-    List<Vector4> SpawnPoints =
+    readonly List<Vector4> SpawnPoints =
     [
         new Vector4(new Vector3(-940f, -2541f, 16f), 0f),
         new Vector4(new Vector3(-1102.464f, -2659.423f, 12.43623f), 356.0502f),
@@ -35,7 +28,9 @@ public class PersonWithFirearm : BaseCallout
     public override bool OnBeforeCalloutDisplayed()
     {
         Helper.Log("We're in OnBeforeCalloutDisplayed");
-        CalloutPosition = SpawnPoints.UseRandom().ToVector3();
+        SpawnPoint = SpawnPoints.UseRandom();
+        CalloutPosition = SpawnPoint.ToVector3();
+
         ShowCalloutAreaBlipBeforeAccepting(CalloutPosition, 30f);
         AddMinimumDistanceCheck(20f, CalloutPosition);
         CalloutMessage = "Person With A Firearm at LSIA";
@@ -68,9 +63,11 @@ public class PersonWithFirearm : BaseCallout
 
 
 
-        BlipSuspect = new Blip(Suspect);
-        BlipSuspect.IsFriendly = false;
-        BlipSuspect.IsRouteEnabled = true;
+        BlipSuspect = new Blip(Suspect)
+        {
+            IsFriendly = false,
+            IsRouteEnabled = true
+        };
 
         return base.OnCalloutAccepted();
     }

@@ -1,11 +1,4 @@
-﻿using Rage;
-using Rage.Native;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-
-namespace AirportCalloutsRemastered.Utils;
+﻿namespace AirportCalloutsRemastered.Utils;
 
 internal static class ListExtentions
 {

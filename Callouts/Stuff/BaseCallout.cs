@@ -1,13 +1,4 @@
-﻿using LSPD_First_Response.Mod.API;
-using LSPD_First_Response.Mod.Callouts;
-using Rage;
-using System;
-using System.Collections.Generic;
-using System.Windows.Forms;
-using Object = Rage.Object;
-using AirportCalloutsRemastered.Utils;
-
-namespace AirportCalloutsRemastered.Callouts;
+﻿namespace AirportCalloutsRemastered.Callouts;
 
 public abstract class BaseCallout : Callout
 {

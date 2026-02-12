@@ -1,6 +1,4 @@
-﻿using Rage;
-
-namespace AirportCalloutsRemastered.Utils;
+﻿namespace AirportCalloutsRemastered.Utils;
 
 internal class Helper
 {

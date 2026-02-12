@@ -22,6 +22,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -55,10 +56,16 @@
     <Compile Include="Callouts\WildAnimalOnAirportGrounds.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Utils\EntityExtentions.cs" />
-    <Compile Include="Utils\GameFiberExtentions.cs" />
+    <Compile Include="Utils\AutoDialogue.cs" />
+    <Compile Include="Utils\Config.cs" />
+    <Compile Include="Utils\Cop\Cop.cs" />
+    <Compile Include="Utils\Cop\EWeapon.cs" />
+    <Compile Include="Utils\Extentions\EntityExtentions.cs" />
+    <Compile Include="Utils\Extentions\GameFiberExtentions.cs" />
+    <Compile Include="Utils\Extentions\PedExtentions.cs" />
+    <Compile Include="Utils\Globals.cs" />
     <Compile Include="Utils\Helper.cs" />
-    <Compile Include="Utils\ListExtentions.cs" />
+    <Compile Include="Utils\Extentions\ListExtentions.cs" />
     <Compile Include="Utils\RandomNumberGenerator1.cs" />
   </ItemGroup>
   <ItemGroup>

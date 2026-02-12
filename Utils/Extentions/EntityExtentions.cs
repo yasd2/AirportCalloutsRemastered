@@ -1,8 +1,4 @@
-﻿using Rage;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace AirportCalloutsRemastered.Utils;
+﻿namespace AirportCalloutsRemastered.Utils;
 
 internal static class EntityExtentions
 {

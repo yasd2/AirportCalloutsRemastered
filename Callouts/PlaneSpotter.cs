@@ -1,20 +1,11 @@
-﻿using AirportCalloutsRemastered.Callouts;
-using AirportCalloutsRemastered.Utils;
-using LSPD_First_Response.Mod.API;
-using LSPD_First_Response.Mod.Callouts;
-using Rage;
-using Rage.Native;
-using System.Collections.Generic;
-using System.Windows.Forms;
-
-namespace AirportCallouts.Callouts;
+﻿namespace AirportCalloutsRemastered.Callouts;
 
 [CalloutInfo("AP.PlaneSpotter", CalloutProbability.Medium)]
 public class PlaneSpotter : BaseCallout
 {
     Ped Suspect;
     Vector4 SuspectPos;
-    List<Vector4> SuspectPositions =
+    readonly List<Vector4> SuspectPositions =
     [
         new Vector4(new Vector3(-833.1934f, -2976.176f, 12.93933f), 152.9129f),
         new Vector4(new Vector3(-1084.084f, -3539.777f, 12.95568f), 330.6345f),
@@ -78,6 +69,8 @@ public class PlaneSpotter : BaseCallout
         if (Scenario is EScenario.Flee && !PursuitCreated && Player.DistanceTo(Suspect) < 30)
         {
             Suspect.Tasks.ClearImmediately();
+            SuspectBlip.DeleteIfExists();
+
             Pursuit = Functions.CreatePursuit();
             Functions.AddPedToPursuit(Pursuit, Suspect);
             Functions.SetPursuitIsActiveForPlayer(Pursuit, true);

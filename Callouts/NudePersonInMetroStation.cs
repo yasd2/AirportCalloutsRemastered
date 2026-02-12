@@ -1,19 +1,11 @@
-﻿using AirportCalloutsRemastered.Callouts;
-using AirportCalloutsRemastered.Utils;
-using LSPD_First_Response.Mod.API;
-using LSPD_First_Response.Mod.Callouts;
-using Rage;
-using System.Collections.Generic;
-using System.Drawing;
-
-namespace AirportCallouts.Callouts;
+﻿namespace AirportCalloutsRemastered.Callouts;
 
 [CalloutInfo("AP.NudePersonInMetroStation", CalloutProbability.Medium)]
 public class NudePersonInMetroStation : BaseCallout
 {
     Ped Suspect;
     Vector4 SuspectPos;
-    static List<Vector4> SuspectPositions = 
+    static readonly List<Vector4> SuspectPositions = 
     [
         // Metro1 bei Police Station
         new Vector4(new Vector3(-904f, -2316f, -3f), 61f),
@@ -39,7 +31,7 @@ public class NudePersonInMetroStation : BaseCallout
         Fight,
     }
     EScenario Scenario;
-    bool IsFight;
+    bool IsFight, IsPursuit;
 
     public override bool OnBeforeCalloutDisplayed()
     {
@@ -81,15 +73,17 @@ public class NudePersonInMetroStation : BaseCallout
 
             B_Area.DeleteIfExists();
 
-            Suspect = new Ped("a_f_m_fatcult_01", SuspectPos.ToVector3(), SuspectPos.W)
+            Suspect = new Ped(Config.NudePersonsInMetroStation.UseRandom(), SuspectPos.ToVector3(), SuspectPos.W)
             {
                 IsPersistent = true,
                 BlockPermanentEvents = true,
                 RelationshipGroup = this.BadRelationship,
             };
 
-            SuspectBlip = new Blip(Suspect);
-            SuspectBlip.IsFriendly = true;
+            SuspectBlip = new Blip(Suspect)
+            {
+                IsFriendly = true
+            };
         }
 
         if (IsSceneSpawned)
@@ -97,7 +91,7 @@ public class NudePersonInMetroStation : BaseCallout
             switch (Scenario)
             {
                 case EScenario.None:
-                    if (Suspect && Player.DistanceTo2D(Suspect) <= 20f && !IsFight)
+                    if (Suspect && Player.DistanceTo(Suspect) <= 20f && !IsFight)
                     {
                         IsFight = true;
                         Suspect.Tasks.Wander();
@@ -105,23 +99,27 @@ public class NudePersonInMetroStation : BaseCallout
                     break;
 
                 case EScenario.Flee:
-                    if (Suspect && Player.DistanceTo2D(Suspect) <= 20f && Pursuit == null)
+                    if (Suspect && Player.DistanceTo(Suspect) <= 20f && !IsPursuit)
                     {
+                        SuspectBlip.DeleteIfExists();
+
                         Pursuit = Functions.CreatePursuit();
                         Functions.AddPedToPursuit(Pursuit, Suspect);
                         Functions.SetPursuitIsActiveForPlayer(Pursuit, true);
                         Game.DisplaySubtitle("The suspect is fleeing!");
+
+                        IsPursuit = true;
                     }
                     break;
 
                 case EScenario.Fight:
-                    if (Suspect && Player.DistanceTo2D(Suspect) <= 20f && !IsFight)
+                    if (Suspect && Player.DistanceTo(Suspect) <= 20f && !IsFight)
                     {
                         IsFight = true;
 
                         Suspect.Tasks.FightAgainstClosestHatedTarget(200f);
 
-                        Game.DisplaySubtitle("The suspect is fleeing!");
+                        Game.DisplaySubtitle("The suspect is resisting!");
                     }
                     break;
             }

@@ -1,16 +1,14 @@
-﻿using AirportCallouts.Callouts;
-using LSPD_First_Response.Mod.API;
-using Rage;
-using System.Reflection;
+﻿using System.Reflection;
+using AirportCalloutsRemastered.Callouts;
 
-namespace AirportCallouts;
+namespace AirportCalloutsRemastered;
 
 public class Main : Plugin
 {
     public override void Initialize()
     {
         Functions.OnOnDutyStateChanged += OnOnDutyStateChangedHandler;
-        Game.LogTrivial($"[Airport Callouts] Airport Callouts {Assembly.GetExecutingAssembly().GetName().Version.ToString()} by Jesyx + Yasd has been activated");
+        Game.LogTrivial($"[Airport Callouts] Airport Callouts {Assembly.GetExecutingAssembly().GetName().Version} by Jesyx + Yasd has been activated");
         Game.LogTrivial("[Airport Callouts] Go On-Duty by entering a police station!");
         Game.LogTrivial("[Airport Callouts] Questions about this calloutpack can be posted in the MCCallouts discord server");
     }
@@ -21,6 +19,8 @@ public class Main : Plugin
     {
         if (OnDuty)
         {
+            Config.Read();
+
             Main.RegisterCallouts();
         }
     }
@@ -28,6 +28,8 @@ public class Main : Plugin
 
     private static void RegisterCallouts()
     {
+        Helper.Log("Registering callouts...");
+
         Functions.RegisterCallout(typeof(PersonWithFirearm));
         Game.LogTrivial("[Airport Callouts] Person With Firearm Callout Has Loaded Up");
         Functions.RegisterCallout(typeof(NudePersonInMetroStation));

@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace AirportCalloutsRemastered.Utils;
+﻿namespace AirportCalloutsRemastered.Utils;
 
 public class RandomNumberGenerator1
 {

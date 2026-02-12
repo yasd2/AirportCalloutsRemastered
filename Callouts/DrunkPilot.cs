@@ -1,33 +1,36 @@
-﻿using AirportCalloutsRemastered.Callouts;
-using AirportCalloutsRemastered.Utils;
-using LSPD_First_Response.Mod.API;
-using LSPD_First_Response.Mod.Callouts;
-using Rage;
-using System;
-using System.Drawing;
-using System.Windows.Forms;
+﻿using AirportCalloutsRemastered.Utils.Extentions;
 
-namespace AirportCallouts.Callouts;
+namespace AirportCalloutsRemastered.Callouts;
 
 [CalloutInfo("AP.DrunkPilot", CalloutProbability.Medium)]
 public class DrunkPilot : BaseCallout
 {
-    static Ped Player => Game.LocalPlayer.Character;
-    bool IsSpeechFinishedCrew = false, IsSpeechFinishedPilot = false;
-    Ped Pilot, Crew1, Crew2, Crew3;
-    Vector3 PilotPos = new Vector3(-1545f, -3198f, 14f),
-        Crew1Pos = new Vector3(-1523f, -3202f, 15f),
-        Crew2Pos = new Vector3(-1525f, -3204f, 15f),
-        Crew3Pos = new Vector3(-1520f, -3205f, 15f);
-    Blip Crew1Blip, PilotBlip;
-    GameFiber GameFiber, GameFiber2;
+    bool 
+        IsSpeechFinishedCrew, IsSpeechFinishedPilot;
+
+    Ped 
+        Pilot, Crew1, Crew2, Crew3;
+
+    Vector4
+        PilotPos = new Vector4(new Vector3(-1545f, -3198f, 14f), 300f),
+        Crew1Pos = new Vector4(new Vector3(-1523f, -3202f, 15f), 207f),
+        Crew2Pos = new Vector4(new Vector3(-1525f, -3204f, 15f), 247f),
+        Crew3Pos = new Vector4(new Vector3(-1520f, -3205f, 15f), 73f);
+
+    Blip 
+        Crew1Blip, PilotBlip;
+
+    GameFiber 
+        GameFiber, GameFiber2;
 
     public override bool OnBeforeCalloutDisplayed()
     {
-        ShowCalloutAreaBlipBeforeAccepting(PilotPos, 30f);
-        AddMinimumDistanceCheck(20f, PilotPos);
+        CalloutPosition = PilotPos.ToVector3();
         CalloutMessage = "Possible Intoxicated Pilot";
-        CalloutPosition = PilotPos;
+
+        ShowCalloutAreaBlipBeforeAccepting(CalloutPosition, 30f);
+        AddMinimumDistanceCheck(20f, CalloutPosition);
+
         Functions.PlayScannerAudio("WE_HAVE CRIME_SUSPICIOUS_PERSON IN_05 AREA_LOS_SANTOS_INTERNATIONAL_02");
 
         return base.OnBeforeCalloutDisplayed();
@@ -40,10 +43,12 @@ public class DrunkPilot : BaseCallout
         Game.DisplayNotification("We've got a 911 call by flight attendants about a possible intoxicated pilot.");
         Game.DisplaySubtitle("Talk to the flight attendants");
 
-        B_Area = new Blip(CalloutPosition, 30f);
-        B_Area.Color = Color.Yellow;
-        B_Area.Alpha = 0.6f;
-        B_Area.IsRouteEnabled = true;
+        B_Area = new Blip(CalloutPosition, 30f)
+        {
+            Color = Color.Yellow,
+            Alpha = 0.6f,
+            IsRouteEnabled = true
+        };
 
 
         return base.OnCalloutAccepted();
@@ -57,19 +62,16 @@ public class DrunkPilot : BaseCallout
             {
                 B_Area.DeleteIfExists();
 
-                Pilot = new Ped("s_m_m_pilot_01", PilotPos, 300f);
-                Crew1 = new Ped("s_f_y_airhostess_01", Crew1Pos, 207f);
-                Crew2 = new Ped("s_f_y_airhostess_01", Crew2Pos, 247f);
-                Crew3 = new Ped("s_f_y_airhostess_01", Crew3Pos, 73f);
+                Pilot = new MCPed("s_m_m_pilot_01", PilotPos);
+                Crew1 = new MCPed("s_f_y_airhostess_01", Crew1Pos);
+                Crew2 = new MCPed("s_f_y_airhostess_01", Crew2Pos);
+                Crew3 = new MCPed("s_f_y_airhostess_01", Crew3Pos);
 
-                Pilot.IsPersistent = true;
-                Crew1.IsPersistent = true;
-                Crew2.IsPersistent = true;
-                Crew3.IsPersistent = true;
-
-                Crew1Blip = new Blip(Crew1);
-                Crew1Blip.IsFriendly = true;
-                Crew1Blip.IsRouteEnabled = true;
+                Crew1Blip = new Blip(Crew1)
+                {
+                    IsFriendly = true,
+                    IsRouteEnabled = true
+                };
 
                 IsSceneSpawned = true;
             }
@@ -98,9 +100,11 @@ public class DrunkPilot : BaseCallout
                     Game.DisplaySubtitle("~p~Suspect~w~: Thank you officer. ~g~[4/4]", 3500);
                     GameFiber.Wait(4000);
                     Crew1Blip.DeleteIfExists();
-                    PilotBlip = new Blip(Pilot);
-                    PilotBlip.IsFriendly = false;
-                    PilotBlip.IsRouteEnabled = false;
+                    PilotBlip = new Blip(Pilot)
+                    {
+                        IsFriendly = false,
+                        IsRouteEnabled = false
+                    };
                     Game.DisplayHelp("Go talk to the ~r~Pilot~w~.");
                     IsSpeechFinishedCrew = true;
                 });

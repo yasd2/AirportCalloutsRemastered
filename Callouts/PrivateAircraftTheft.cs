@@ -1,11 +1,4 @@
-﻿using AirportCalloutsRemastered.Callouts;
-using AirportCalloutsRemastered.Utils;
-using LSPD_First_Response.Mod.API;
-using LSPD_First_Response.Mod.Callouts;
-using Rage;
-using System.Windows.Forms;
-
-namespace AirportCallouts.Callouts;
+﻿namespace AirportCalloutsRemastered.Callouts;
 
 [CalloutInfo("AP.PrivateAircraftTheft", CalloutProbability.Medium)]
 public class PrivateAircraftTheft : BaseCallout
@@ -15,7 +8,7 @@ public class PrivateAircraftTheft : BaseCallout
     LHandle planepursuit;
     Blip Suspectblip;
     Vector3 slocation, slocation_ls = new Vector3(-995f, -2983f, 15f), slocation_sandy = new Vector3(1730f, 3315f, 41.8f);
-    bool PursuitCreated, insandy_pat, CruiseWV, DispatchUpdate, DUD, CanAcceptCall, HasCallStarted;
+    bool PursuitCreated, insandy_pat, CruiseWV, DispatchUpdate, CanAcceptCall, HasCallStarted;
     float StartDToSpawn, ThirdDToSpawn;
     GameFiber GameFiber;
 
@@ -95,6 +88,8 @@ public class PrivateAircraftTheft : BaseCallout
 
         if (!PursuitCreated && Player.DistanceTo(suspect) < 15f)
         {
+            Suspectblip.DeleteIfExists();
+
             this.suspect.Tasks.CruiseWithVehicle(20f);
             this.planepursuit = Functions.CreatePursuit();
             Functions.AddPedToPursuit(this.planepursuit, this.suspect);
